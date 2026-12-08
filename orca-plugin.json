@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "gh-workflows",
   "name": "GitHub Workflows",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See GitHub Actions runs for the focused workspace: run list, per-workflow pass rate and duration, job timelines and steps, re-run or cancel, and a live CI status in the status bar. Uses your signed-in gh CLI.",
   "repository": "https://github.com/iykex/gh-workflows",
   "engines": {
