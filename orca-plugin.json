@@ -1,0 +1,93 @@
+{
+  "manifestVersion": 2,
+  "id": "gh-workflows",
+  "name": "GitHub Workflows",
+  "version": "0.1.0",
+  "description": "See GitHub Actions runs for the focused workspace: run list, per-workflow pass rate and duration, job timelines and steps, re-run or cancel, and a live CI status in the status bar. Uses your signed-in gh CLI.",
+  "repository": "https://github.com/iykex/gh-workflows",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "gh-workflows",
+        "title": "GitHub Workflows",
+        "icon": "activity",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "gh-workflows.refresh",
+        "title": "GitHub Workflows: Refresh CI status"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "ci-status",
+        "text": "CI \u2026",
+        "icon": "activity",
+        "tooltip": "GitHub Actions status for this branch",
+        "command": "gh-workflows.refresh"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "repo",
+        "title": "Repository override",
+        "description": "owner/name to always show. Leave empty to follow the focused workspace's GitHub origin remote.",
+        "type": "string",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "refreshSeconds",
+        "title": "Poll interval (seconds)",
+        "description": "How often the status bar checks the current branch's latest runs.",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 900
+      },
+      {
+        "key": "notify",
+        "title": "Notify when a run finishes",
+        "description": "Desktop notification when a run on the current branch completes.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "ghPath",
+        "title": "gh executable path",
+        "description": "Leave empty to find gh in /opt/homebrew/bin, /usr/local/bin or PATH.",
+        "type": "string",
+        "default": "",
+        "maxLength": 500
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ]
+}
